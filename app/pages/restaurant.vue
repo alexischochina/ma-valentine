@@ -20,6 +20,12 @@
       <img src="https://media.giphy.com/media/j9jShLBEYbcHj0DIKA/giphy.gif" alt="Spirited Away" class="ghibli-gif gif-10" />
     </div>
 
+    <div class="marie-photos">
+      <img src="/img/marie-1.JPG" alt="Marie" class="marie-photo marie-photo-1" />
+      <img src="/img/marie-2.JPG" alt="Marie" class="marie-photo marie-photo-2" />
+      <img src="/img/marie-3.JPG" alt="Marie" class="marie-photo marie-photo-3" />
+    </div>
+
     <div class="ghibli-emojis">
       <span class="ghibli-emoji emoji-1">🌿</span>
       <span class="ghibli-emoji emoji-2">🍃</span>
@@ -62,7 +68,7 @@
     <div class="restaurant-content" :class="{ 'content-visible': animationComplete }">
       <div class="title-with-gifs">
         <img src="https://media.giphy.com/media/C3gZCY92Cwyxq/giphy.gif" alt="Totoro" class="title-gif title-gif-left" />
-        <h1 class="restaurant-title">Et non en fait on va au restaurant Le Pavé !!! 🍽️💕</h1>
+        <h1 class="restaurant-title">RDV au Pavé à 18h45 ma chérie !!! 🍽️💕</h1>
         <img src="https://media.giphy.com/media/11D0XkJInM2ssU/giphy.gif" alt="Ghibli" class="title-gif title-gif-right" />
       </div>
       <div class="restaurant-image-frame restaurant-image-frame--spacer" aria-hidden="true" />
@@ -182,6 +188,41 @@ onMounted(() => {
 @keyframes gif-float {
   0%, 100% { transform: translateY(0) scale(1); }
   50% { transform: translateY(-8px) scale(1.05); }
+}
+
+/* Photos Marie éparpillées */
+.marie-photos {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.marie-photo {
+  position: absolute;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  animation: marie-float 6s ease-in-out infinite;
+  opacity: 0.95;
+}
+
+.marie-photo-1 { left: 5%; top: 12%; width: 320px; height: 215px; animation: marie-float-1 6s ease-in-out infinite; }
+.marie-photo-2 { right: 8%; top: 55%; width: 290px; height: 195px; animation: marie-float-2 6s ease-in-out infinite 0.7s; }
+.marie-photo-3 { left: 18%; bottom: 15%; width: 300px; height: 200px; animation: marie-float-3 6s ease-in-out infinite 0.3s; }
+
+@keyframes marie-float-1 {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-10px) rotate(-8deg); }
+}
+@keyframes marie-float-2 {
+  0%, 100% { transform: translateY(0) rotate(6deg); }
+  50% { transform: translateY(-10px) rotate(6deg); }
+}
+@keyframes marie-float-3 {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-10px) rotate(-4deg); }
 }
 
 /* Emojis Ghibli dispersés un peu partout */
@@ -448,6 +489,11 @@ onMounted(() => {
   .ghibli-gif {
     width: 50px !important;
     height: 50px !important;
+  }
+
+  .marie-photo {
+    width: 200px !important;
+    height: 135px !important;
   }
 
   .title-gif {

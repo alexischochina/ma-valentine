@@ -64,13 +64,9 @@
 
     <!-- Écran de succès -->
     <div v-else class="success-container">
-      <div class="success-decorations">
-        <span>🌸</span><span>🍓</span><span>🍋</span><span>🍈</span><span>✨</span><span>🍒</span><span>🌸</span>
-      </div>
-      
-      <h1 class="success-title">OUIII ! 🎉💚💖</h1>
-      <p class="success-text">Je t'aime tellement ! 💕</p>
-      
+
+      <h1 class="success-title">LETS GOOOOOO ! 🎉💚💖</h1>
+
       <div class="gif-container">
         <div class="gif-frame">
           <img 
@@ -145,10 +141,10 @@ const runAway = () => {
   hasEscaped.value = true
   
   // Augmenter la taille du bouton Oui
-  yesScale.value = Math.min(yesScale.value + 0.15, 2.5)
+  yesScale.value += 0.15
   
-  // Changer le titre
-  currentTitle.value = titles[Math.min(runAwayCount.value, titles.length - 1)]
+  // Changer le titre dès le 1er touch (boucle : après le dernier, on revient au premier)
+  currentTitle.value = titles[runAwayCount.value % titles.length]
   
   // Faire fuir le bouton Non
   const container = document.querySelector('.buttons-container')
